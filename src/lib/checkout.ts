@@ -139,8 +139,10 @@ export type StarterPriceTest = { slug: string; path: string; value: number; butt
 export const STARTER_PRICE_TESTS: Record<"99" | "59" | "39", StarterPriceTest> = {
   "99": { slug: "starter-99", path: "/ai-starter-99", value: 99, productId: "btcp-ai-3m-99",
     buttonId: (import.meta.env.VITE_AI_STARTER_99_FLITT_BUTTON_ID as string | undefined) ?? "03ea1e9971846fbf1b6672e04241b09e567eaa12" },
-  "59": { slug: "starter-59", path: "/ai-starter-59", value: 59, productId: "btcp-ai-3m-59",
-    buttonId: (import.meta.env.VITE_AI_STARTER_59_FLITT_BUTTON_ID as string | undefined) ?? "f21b30ce25b581a62f84fd0ce1248b8a3fdc9f1e" },
+  // Nov 17 2026: price test ended — one Black Friday price (₾39) for everyone. /ai-starter-59 stays live for old links/ads
+  // but now sells at ₾39 through the ₾39 Flitt button (₾59 button f21b30ce… / btcp-ai-3m-59 no longer used by the site).
+  "59": { slug: "starter-59", path: "/ai-starter-59", value: 39, productId: "btcp-ai-3m-39",
+    buttonId: (import.meta.env.VITE_AI_STARTER_39_FLITT_BUTTON_ID as string | undefined) ?? "70bb97f13822dcd123dedde8380c89683b083f5f" },
   "39": { slug: "starter-39", path: "/ai-starter-39", value: 39, productId: "btcp-ai-3m-39",
     buttonId: (import.meta.env.VITE_AI_STARTER_39_FLITT_BUTTON_ID as string | undefined) ?? "70bb97f13822dcd123dedde8380c89683b083f5f" },
 };
