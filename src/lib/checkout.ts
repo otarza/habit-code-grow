@@ -66,6 +66,12 @@ export type StarterPromoPhase = CheckoutOverride & {
   extension?: boolean;
   // Standing discount with no deadline: no countdown, no "ends …" copy anywhere (unused since Nov 2; kept for reuse).
   open?: boolean;
+  // Framing of the dark promo skin (kicker, tape, FAQ, SEO): e.g. "Black Friday" or "ფასდაკლება".
+  brand?: string;
+  tape?: string; // marquee text, e.g. "BLACK FRIDAY ✦ AI STARTER ✦ "
+  deadlineShort?: string; // "27 ნოემბრამდე"
+  deadlineMidnight?: string; // "27 ნოემბრის შუაღამემდე"
+  deadlineMidnightAt?: string; // "27 ნოემბრის შუაღამეს"
 };
 
 // Halloween skin for /ai-starter: Oct 31 through the end of the 3-hour extension.
@@ -75,10 +81,11 @@ export const HALLOWEEN_THEME = {
 };
 export const isHalloweenTheme = (now: number) => now >= HALLOWEEN_THEME.from && now < HALLOWEEN_THEME.until;
 
-// Black Friday skin for /ai-starter (black + yellow, matches the BF ad creatives): until the ₾149 deadline.
+// Dark promo skin for /ai-starter (black + yellow, matches the BF ad creatives): Black Friday Nov 9–27, then the
+// the same Black Friday offer until Dec 1 23:59 (wording comes from the phase's brand/deadline fields).
 export const BLACK_FRIDAY_THEME = {
   from: Date.parse("2026-11-09T00:00:00+04:00"),
-  until: Date.parse("2026-11-28T00:00:00+04:00"),
+  until: Date.parse("2026-12-02T00:00:00+04:00"),
 };
 export const isBlackFridayTheme = (now: number) => now >= BLACK_FRIDAY_THEME.from && now < BLACK_FRIDAY_THEME.until;
 
@@ -125,6 +132,27 @@ export const STARTER_PROMO_PHASES: StarterPromoPhase[] = [
     endsAt: Date.parse("2026-11-27T23:59:59+04:00"),
     endLabel: "27 ნოემბრის ჩათვლით",
     endDay: "სრულდება 27 ნოემბერს",
+    brand: "Black Friday",
+    tape: "BLACK FRIDAY ✦ AI STARTER ✦ ",
+    deadlineShort: "27 ნოემბრამდე",
+    deadlineMidnight: "27 ნოემბრის შუაღამემდე",
+    deadlineMidnightAt: "27 ნოემბრის შუაღამეს",
+  },
+  {
+    // Nov 28 00:00 – Dec 1 23:59 (Tbilisi): still the Black Friday offer, deadline moved to Dec 1 (owner, Nov 26: keep the
+    // Black Friday framing, no "extended" wording); move it again by bumping endsAt + the labels. /ai-starter-39 keeps selling at ₾39 through this phase.
+    buttonId: STARTER_149_BUTTON_ID,
+    name: "AI Starter — 3 ვიდეომოდული",
+    value: 149,
+    savingsLabel: "შენ ზოგავ ₾100-ს",
+    endsAt: Date.parse("2026-12-01T23:59:59+04:00"),
+    endLabel: "1 დეკემბრის ჩათვლით",
+    endDay: "სრულდება 1 დეკემბერს",
+    brand: "Black Friday",
+    tape: "BLACK FRIDAY ✦ AI STARTER ✦ ",
+    deadlineShort: "1 დეკემბრამდე",
+    deadlineMidnight: "1 დეკემბრის შუაღამემდე",
+    deadlineMidnightAt: "1 დეკემბრის შუაღამეს",
   },
 ];
 // Last real deadline — the page's clock stops ticking after it.

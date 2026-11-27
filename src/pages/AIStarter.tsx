@@ -29,8 +29,10 @@ if (import.meta.env.DEV) {
 }
 // Real promo deadlines live in STARTER_PROMO_PHASES (₾79, ₾99, 3-hour extension, then the Black Friday
 // ₾249 → ₾149 window until Nov 27). The page switches phase by itself at each deadline; after the last one it sells at ₾249.
-const COHORT_NAME = "Black Friday";
-const COHORT_DEADLINE_SHORT = "27 ნოემბრამდე";
+// Framing of the current phase (Black Friday → plain "ფასდაკლება · 1 დეკემბრამდე"); the phase fields are the source of truth.
+const LAST_PHASE_FOR_COPY = STARTER_PROMO_PHASES[STARTER_PROMO_PHASES.length - 1];
+const COHORT_NAME = LAST_PHASE_FOR_COPY.brand ?? "ფასდაკლება";
+const COHORT_DEADLINE_SHORT = LAST_PHASE_FOR_COPY.deadlineShort ?? "";
 // Figures the owner states in the launch video.
 const COHORT_PROOF = { last: 134, october: 306 };
 const LAST_PROMO_PHASE = STARTER_PROMO_PHASES[STARTER_PROMO_PHASES.length - 1];
@@ -47,7 +49,7 @@ const modules = [
 // Placeholder replaced with the current phase's question when rendering.
 const PROMO_FAQ = ["promo", ""];
 // Shown only while cohort registration is open.
-const cohortFaq = (price: number) => ["რამდენ ხანს მოქმედებს Black Friday-ის ფასი?", `₾${price} 27 ნოემბრის შუაღამემდე მოქმედებს, თბილისის დროით. მერე კურსი ისევ ₾${FULL_PRICE} ღირს. კურსი ვიდეოგაკვეთილებია — უყურებ, როცა გცალია, შენი ტემპით. დღეში დაახლოებით 30 წუთი საკმარისია.`];
+const cohortFaq = (price: number, phase: StarterPromoPhaseLike = LAST_PHASE_FOR_COPY) => [phase.brand === "Black Friday" ? "რამდენ ხანს მოქმედებს Black Friday-ის ფასი?" : "რამდენ ხანს მოქმედებს ეს ფასი?", `₾${price} ${phase.deadlineMidnight ?? phase.endLabel} მოქმედებს, თბილისის დროით. მერე კურსი ისევ ₾${FULL_PRICE} ღირს. კურსი ვიდეოგაკვეთილებია — უყურებ, როცა გცალია, შენი ტემპით. დღეში დაახლოებით 30 წუთი საკმარისია.`];
 const COHORT_FAQ = cohortFaq(149);
 const promoFaq = (price: number, endLabel: string) => [`როგორ მივიღო ${price}₾-იანი ფასი?`,
   `დააჭირე ღილაკს „გააქტიურე ${FULL_PRICE - price}₾ ფასდაკლება“. გვერდზე ფასი ${FULL_PRICE}₾-დან ${price}₾-მდე შემცირდება. კოდის დამახსოვრება ან ხელით შეყვანა არ გჭირდება.${endLabel ? ` ფასდაკლება მოქმედებს ${endLabel}.` : ""}`];
@@ -214,6 +216,8 @@ export default function AIStarter({ variant }: { variant?: StarterPriceTest } = 
   const cohortOpen = promoAvailable && !openEnded;
   const halloween = isHalloweenTheme(now);
   const blackFriday = promoAvailable && isBlackFridayTheme(now);
+  // Dark skin after Black Friday itself: neutral wording.
+  const BF_EXTENDED_PAGE = blackFriday && promo.brand !== "Black Friday";
   const price = promoActive ? PROMO_PRICE : FULL_PRICE;
   const priceLabel = `₾${price}`;
   const displayedPrice = useAnimatedNumber(price);
@@ -402,7 +406,7 @@ export default function AIStarter({ variant }: { variant?: StarterPriceTest } = 
     {promoActive
       ? <div className="starter-promo-applied" role="status">
         <CheckCircle2 aria-hidden="true" size={22} />
-        <div><strong>{blackFriday ? "Black Friday ფასი" : "ფასდაკლება გააქტიურებულია"}</strong><span>₾{FULL_PRICE} → ₾{PROMO_PRICE} · დაზოგე ₾{SAVINGS}</span>
+        <div><strong>{blackFriday ? (BF_EXTENDED_PAGE ? "ფასდაკლებული ფასი" : "Black Friday ფასი") : "ფასდაკლება გააქტიურებულია"}</strong><span>₾{FULL_PRICE} → ₾{PROMO_PRICE} · დაზოგე ₾{SAVINGS}</span>
           {promoAvailable && !openEnded && <small className="starter-countdown" role="timer" aria-live="off">ფასი მოქმედებს {PROMO_END_LABEL} · დარჩა {countdown}</small>}</div>
       </div>
       : promoAvailable && <div className="campaign-offer-promo"><span>პირველი ნაბიჯი AI-ში — {SAVINGS}₾ ფასდაკლებით
@@ -424,27 +428,31 @@ export default function AIStarter({ variant }: { variant?: StarterPriceTest } = 
   </div>;
 
 
-  const timer = (cls = "") => <div className={`bf-timer ${cls}`} role="timer" aria-live="off" aria-label={`ფასდაკლება სრულდება 27 ნოემბრის შუაღამეს, დარჩა ${countdown}`}>
+  const BF_BRAND = promo.brand ?? "ფასდაკლება";
+  const BF_EXTENDED = BF_BRAND !== "Black Friday";
+  const BF_MIDNIGHT = promo.deadlineMidnight ?? promo.endLabel;
+  const BF_MIDNIGHT_AT = promo.deadlineMidnightAt ?? promo.endLabel;
+  const timer = (cls = "") => <div className={`bf-timer ${cls}`} role="timer" aria-live="off" aria-label={`ფასდაკლება სრულდება ${BF_MIDNIGHT_AT}, დარჩა ${countdown}`}>
     {countdownParts(promo.endsAt - now).map(([n, u]) => <span key={u}><b>{n}</b><small>{u}</small></span>)}
   </div>;
   const bfCta = (label = `დაიწყე ₾${PROMO_PRICE}-ად`) => <button type="button" className="bf-cta" onClick={buyFromStickyBar}><span>{label}</span><ArrowRight aria-hidden="true" size={20} /></button>;
   const PCT = Math.round((SAVINGS / FULL_PRICE) * 100);
-  const bfFaqs = faqs.filter(f => f !== PROMO_FAQ).map(f => f === COHORT_FAQ ? cohortFaq(PROMO_PRICE) : f);
+  const bfFaqs = faqs.filter(f => f !== PROMO_FAQ).map(f => f === COHORT_FAQ ? cohortFaq(PROMO_PRICE, promo) : f);
 
   if (blackFriday) return <div className={`campaign-page campaign-page--pro campaign-page--starter campaign-page--blackfriday bf${promoActive ? " campaign-page--promo-active" : ""}`}>
-    <SEO title={`Black Friday — AI Starter ₾${PROMO_PRICE} | BitCamp`}
-      description={`Black Friday: AI Starter ₾${FULL_PRICE}-ის ნაცვლად ₾${PROMO_PRICE}, 27 ნოემბრის შუაღამემდე. 31 ვიდეოგაკვეთილი ქართულად, ნულიდან — პრომპტები, ბრენდის ხმა, კონტენტ-კალენდარი.`}
+    <SEO title={`${BF_BRAND} — AI Starter ₾${PROMO_PRICE} | BitCamp`}
+      description={`${BF_BRAND}: AI Starter ₾${FULL_PRICE}-ის ნაცვლად ₾${PROMO_PRICE}, ${BF_MIDNIGHT}. 31 ვიდეოგაკვეთილი ქართულად, ნულიდან — პრომპტები, ბრენდის ხმა, კონტენტ-კალენდარი.`}
       url={pageUrl} />
     {showPromoConfetti && <CampaignPromoConfetti />}
-    <div className="bf-tape" aria-hidden="true"><span>{Array(16).fill("BLACK FRIDAY ✦ AI STARTER ✦ ").join("")}</span></div>
+    <div className="bf-tape" aria-hidden="true"><span>{Array(16).fill(promo.tape ?? `${BF_BRAND.toUpperCase()} ✦ AI STARTER ✦ `).join("")}</span></div>
     <main>
       <section className="bf-hero"><div className="campaign-shell bf-hero__grid">
         <div className="bf-hero__copy">
-          <p className="bf-kicker">BLACK FRIDAY · AI STARTER</p>
+          <p className="bf-kicker">{BF_EXTENDED ? `${BF_BRAND} · ${promo.deadlineShort ?? ""}` : "BLACK FRIDAY · AI STARTER"}</p>
           <h1>ChatGPT-ს ისევ Google‑ივით იყენებ?</h1>
           <p className="bf-hero__lead">სუპერ მარტივი ახსნით გასწავლი, <mark>როგორ ამუშაო AI შენთვის</mark> — 31 მოკლე გაკვეთილში, ქართულად, ნულიდან.</p>
           <div className="bf-price"><s>₾{FULL_PRICE}</s><strong>₾{PROMO_PRICE}</strong><em>-{PCT}%</em></div>
-          <p className="bf-deadline">ეს ფასი 27 ნოემბრის შუაღამემდე მოქმედებს</p>
+          <p className="bf-deadline">ეს ფასი {BF_MIDNIGHT} მოქმედებს</p>
           {timer()}
           {bfCta()}
           <ul className="bf-trust"><li><ShieldCheck size={16} aria-hidden="true" />5-დღიანი გარანტია</li><li><InfinityIcon size={16} aria-hidden="true" />უვადო წვდომა</li><li><Mail size={16} aria-hidden="true" />წვდომა მაშინვე</li></ul>
@@ -529,11 +537,11 @@ export default function AIStarter({ variant }: { variant?: StarterPriceTest } = 
 
       <section id="bf-offer" className="bf-section bf-section--offer"><div className="campaign-shell bf-offer">
         <div className="bf-offer__stack">
-          <p className="bf-kicker">Black Friday შეთავაზება</p><h2>რას იღებ ₾{PROMO_PRICE}-ად</h2>
+          <p className="bf-kicker">{BF_EXTENDED ? `შეთავაზება · ${promo.deadlineShort ?? ""}` : "Black Friday შეთავაზება"}</p><h2>რას იღებ ₾{PROMO_PRICE}-ად</h2>
           <ul>
             {[["31 ვიდეოგაკვეთილი", "სულ 6 სთ 46 წთ — მოკლედ და საქმეზე"], ["3 მოდული ნულიდან", "პრომპტინგი, შაბლონები, ბიზნესი"], ["უვადო წვდომა", "დაუბრუნდი, როცა მოგინდება"], ["წვდომა მაშინვე", "ბმულს გადახდისთანავე ელფოსტაზე მიიღებ"], ["5-დღიანი გარანტია", "თუ არ მოგეწონა, ფულს სრულად დაგიბრუნებ"]].map(([t, d]) => <li key={t}><CheckCircle2 aria-hidden="true" size={20} /><div><strong>{t}</strong><span>{d}</span></div></li>)}
           </ul>
-          <div className="bf-offer__price"><span>ჩვეულებრივ</span><s>₾{FULL_PRICE}</s><span>Black Friday-ზე</span><strong>₾{PROMO_PRICE}</strong></div>
+          <div className="bf-offer__price"><span>ჩვეულებრივ</span><s>₾{FULL_PRICE}</s><span>{BF_EXTENDED ? (promo.deadlineShort ?? "ახლა") : "Black Friday-ზე"}</span><strong>₾{PROMO_PRICE}</strong></div>
           {timer("bf-timer--small")}
         </div>
         {offer("bf-offer__card campaign-final__panel", "final", "purchase")}
@@ -561,11 +569,11 @@ export default function AIStarter({ variant }: { variant?: StarterPriceTest } = 
 
       <section className="bf-final"><div className="campaign-shell">
         <p className="bf-kicker">მოდი, დავიწყოთ უმარტივესი პირველი ნაბიჯით 👇</p>
-        <h2>27 ნოემბრის შუაღამეს ფასი ისევ ₾{FULL_PRICE} გახდება.</h2>
+        <h2>{BF_MIDNIGHT_AT} ფასი ისევ ₾{FULL_PRICE} გახდება.</h2>
         {timer()}
         {bfCta(`დაიწყე დღესვე — ₾${PROMO_PRICE}`)}
       </div></section>
-      <CampaignStickyCta eyebrow={`Black Friday · -${PCT}%`} price={priceLabel} label="დაიწყე" onClick={buyFromStickyBar} />
+      <CampaignStickyCta eyebrow={`${BF_EXTENDED ? "ფასდაკლება" : "Black Friday"} · -${PCT}%`} price={priceLabel} label="დაიწყე" onClick={buyFromStickyBar} />
     </main>
     <Dialog open={Boolean(checkoutMessage)} onOpenChange={open => { if (!open) setCheckoutMessage(""); }}>
       <DialogContent><DialogTitle>კურსის შეძენა</DialogTitle><DialogDescription>{checkoutMessage}</DialogDescription>
