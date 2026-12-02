@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import FullStackAI from "./pages/FullStackAI";
-import AIPromptEngineering from "./pages/AIPromptEngineering";
 import AIStarter from "./pages/AIStarter";
 import { STARTER_PRICE_TESTS } from "@/lib/checkout";
 import PythonSQL from "./pages/PythonSQL";
@@ -25,9 +24,11 @@ import TeacherMasterclassConfirmed from "./pages/TeacherMasterclassConfirmed";
 
 const queryClient = new QueryClient();
 
-const RedirectToAi = () => {
+// Dec 2 2026: /ai (AI Pro page) is retired for now — all its traffic goes to the ₾39 AI Starter page.
+// Query string and hash are kept so UTMs / fbclid / ref survive the redirect.
+const RedirectToStarter39 = () => {
   const location = useLocation();
-  return <Navigate to={`/ai${location.search}${location.hash}`} replace />;
+  return <Navigate to={`/ai-starter-39${location.search}${location.hash}`} replace />;
 };
 
 const App = () => (
@@ -39,7 +40,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/fullstack-ai" element={<FullStackAI />} />
-          <Route path="/ai" element={<AIPromptEngineering />} />
+          <Route path="/ai" element={<RedirectToStarter39 />} />
           <Route path="/ai-starter" element={<AIStarter />} />
           {/* Fixed-price test routes (Nov 2026): same page, own Flitt button per price */}
           {Object.values(STARTER_PRICE_TESTS).map(v => <Route key={v.path} path={v.path} element={<AIStarter variant={v} />} />)}
@@ -49,7 +50,7 @@ const App = () => (
           <Route path="/privacy" element={<Privacy />} />
           {/* Independence Day campaign */}
           <Route path="/ai/free-lesson" element={<AIFreeLesson />} />
-          <Route path="/ai-bootcamp" element={<RedirectToAi />} />
+          <Route path="/ai-bootcamp" element={<RedirectToStarter39 />} />
           {/* Public, ungated free-lesson retargeting funnel page */}
           <Route path="/ai-bootcamp/free-lesson" element={<AIBootcampFreeLesson />} />
           <Route path="/thank-you" element={<ThankYou />} />
