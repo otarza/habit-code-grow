@@ -9,6 +9,7 @@ const PRODUCT_LABELS: Record<string, string> = {
   bootcamp: "AI Prompt Engineering Bootcamp",
   pro: "AI Bootcamp მენტორობით",
   starter: "AI Starter — 3 ვიდეომოდული",
+  workshop: "Claude Code ვორქშოპი — 9–10 იანვარი",
 };
 
 // Default values per product slug — used when Flitt's redirect doesn't carry amount/currency
@@ -16,6 +17,7 @@ const PRODUCT_DEFAULTS: Record<string, { value: number; currency: string }> = {
   bootcamp: { value: 149, currency: "GEL" },
   pro: { value: 249, currency: "GEL" },
   starter: { value: 79, currency: "GEL" },
+  workshop: { value: 197, currency: "GEL" },
 };
 
 type Variant = "success" | "declined" | "default";
@@ -175,14 +177,23 @@ export default function ThankYou() {
             <>
               <div style={{ fontSize: "48px", marginBottom: "24px" }}>🎉</div>
               <h1 style={headingStyle}>გადახდა წარმატებით დასრულდა!</h1>
-              <p style={bodyTextStyle}>
-                <strong style={{ color: "var(--cp-text-primary)" }}>{productLabel}</strong>-ის წვდომა გააქტიურდა.
-              </p>
-              <p style={{ ...bodyTextStyle, marginBottom: "40px" }}>
-                შეამოწმე შენი ელ-ფოსტა — გამოგზავნე{" "}
-                <strong style={{ color: "var(--cp-text-primary)" }}>Magic Link</strong>{" "}
-                კურსზე წვდომისთვის.
-              </p>
+              {product === "workshop" ? <>
+                <p style={bodyTextStyle}>
+                  ადგილი <strong style={{ color: "var(--cp-text-primary)" }}>{productLabel}</strong>-ზე დაჯავშნილია.
+                </p>
+                <p style={{ ...bodyTextStyle, marginBottom: "40px" }}>
+                  დადასტურების წერილი უკვე ელ-ფოსტაზეა. Zoom-ის ბმულს და მოსამზადებელ ინსტრუქციას ვორქშოპამდე გამოგიგზავნით.
+                </p>
+              </> : <>
+                <p style={bodyTextStyle}>
+                  <strong style={{ color: "var(--cp-text-primary)" }}>{productLabel}</strong>-ის წვდომა გააქტიურდა.
+                </p>
+                <p style={{ ...bodyTextStyle, marginBottom: "40px" }}>
+                  შეამოწმე შენი ელ-ფოსტა — გამოგზავნე{" "}
+                  <strong style={{ color: "var(--cp-text-primary)" }}>Magic Link</strong>{" "}
+                  კურსზე წვდომისთვის.
+                </p>
+              </>}
               <p style={noteStyle}>
                 ვერ ხედავ ელფოსტას? შეამოწმე Spam ფოლდერი ან მოგვწერე{" "}
                 <a href="mailto:hello@bitcamp.ge" style={accentLinkStyle}>

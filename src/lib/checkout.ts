@@ -1,6 +1,6 @@
 import { getAttributionRef } from "./attribution";
 
-export type CheckoutProduct = "bootcamp" | "pro" | "starter";
+export type CheckoutProduct = "bootcamp" | "pro" | "starter" | "workshop";
 
 type ProductConfig = {
   name: string;
@@ -45,6 +45,13 @@ export const PRODUCTS: Record<CheckoutProduct, ProductConfig> = {
     buttonId: "811bb88862b6e4eb4b1a1bfdb86ba16cac23d8f8",
     name: "AI Bootcamp მენტორობით",
     value: 249,
+  },
+  // Claude Code Christmas workshop (Jan 9–10 2027): ₾197 presale until Dec 31 23:59, then ₾330 — see WORKSHOP_PRICES.
+  workshop: {
+    mode: "embed",
+    buttonId: (import.meta.env.VITE_CC_WORKSHOP_330_FLITT_BUTTON_ID as string | undefined) ?? "",
+    name: "Claude Code ვორქშოპი — 9–10 იანვარი",
+    value: 330,
   },
   starter: {
     mode: "embed",
@@ -305,4 +312,24 @@ export function handleBuy(product: CheckoutProduct, override?: CheckoutOverride)
     };
     window.dispatchEvent(new CustomEvent("flitt:open", { detail }));
   }
+}
+
+// Claude Code workshop price phases. Each price is its own Flitt button (product ids btcp-cc-workshop-197 / -330,
+// mapped to the workshop in functions/flitt-webhook). Button ids are public; empty until created in the Flitt portal.
+export const WORKSHOP_PRESALE_ENDS = Date.parse("2027-01-01T00:00:00+04:00");
+export const WORKSHOP_REGISTRATION_CLOSES = Date.parse("2027-01-09T00:00:00+04:00");
+export const WORKSHOP_PRICES = {
+  presale: {
+    value: 197,
+    buttonId: (import.meta.env.VITE_CC_WORKSHOP_197_FLITT_BUTTON_ID as string | undefined) ?? "",
+  },
+  full: {
+    value: 330,
+    buttonId: (import.meta.env.VITE_CC_WORKSHOP_330_FLITT_BUTTON_ID as string | undefined) ?? "",
+  },
+} as const;
+
+export function workshopPhase(now: number) {
+  if (now >= WORKSHOP_REGISTRATION_CLOSES) return "closed" as const;
+  return now < WORKSHOP_PRESALE_ENDS ? "presale" as const : "full" as const;
 }

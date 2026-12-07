@@ -29,6 +29,7 @@ const routes = explicitRoutes
     '/ai-starter-99',
     '/ai-starter-59',
     '/ai-starter-39',
+    '/claude-code-workshop',
     '/learn/ai-starter',
     '/ai/free-lesson',
     '/ai-bootcamp',
