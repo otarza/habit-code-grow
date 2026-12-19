@@ -13,8 +13,9 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { aiStarterTestimonials } from "@/data/aiStarterTestimonials";
 import { SEO } from "@/components/SEO";
 import { rememberAttributionRef } from "@/lib/attribution";
-import { PRODUCTS, STARTER_LAST_DEADLINE, STARTER_PROMO_PHASES, type StarterPriceTest, isBlackFridayTheme, isHalloweenTheme, starterPromoPhase, trackInitiateCheckout } from "@/lib/checkout";
+import { PRODUCTS, STARTER_LAST_DEADLINE, STARTER_PROMO_PHASES, type StarterPriceTest, isBlackFridayTheme, isHalloweenTheme, isNewYearTheme, starterPromoPhase, trackInitiateCheckout } from "@/lib/checkout";
 import { HalloweenDecor } from "@/components/campaign/HalloweenDecor";
+import { NewYearLights, NewYearSnow } from "@/components/campaign/NewYearDecor";
 import { EMAIL_RE, loadFlitt } from "@/lib/flitt";
 
 const FULL_PRICE = PRODUCTS.starter.value;
@@ -216,6 +217,7 @@ export default function AIStarter({ variant }: { variant?: StarterPriceTest } = 
   const cohortOpen = promoAvailable && !openEnded;
   const halloween = isHalloweenTheme(now);
   const blackFriday = promoAvailable && isBlackFridayTheme(now);
+  const newYear = blackFriday && isNewYearTheme(now);
   // Dark skin after Black Friday itself: neutral wording.
   const BF_EXTENDED_PAGE = blackFriday && promo.brand !== "Black Friday";
   const price = promoActive ? PROMO_PRICE : FULL_PRICE;
@@ -439,14 +441,14 @@ export default function AIStarter({ variant }: { variant?: StarterPriceTest } = 
   const PCT = Math.round((SAVINGS / FULL_PRICE) * 100);
   const bfFaqs = faqs.filter(f => f !== PROMO_FAQ).map(f => f === COHORT_FAQ ? cohortFaq(PROMO_PRICE, promo) : f);
 
-  if (blackFriday) return <div className={`campaign-page campaign-page--pro campaign-page--starter campaign-page--blackfriday bf${promoActive ? " campaign-page--promo-active" : ""}`}>
+  if (blackFriday) return <div className={`campaign-page campaign-page--pro campaign-page--starter campaign-page--blackfriday bf${newYear ? " ny" : ""}${promoActive ? " campaign-page--promo-active" : ""}`}>
     <SEO title={`${BF_BRAND} — AI Starter ₾${PROMO_PRICE} | BitCamp`}
       description={`${BF_BRAND}: AI Starter ₾${FULL_PRICE}-ის ნაცვლად ₾${PROMO_PRICE}, ${BF_MIDNIGHT}. 31 ვიდეოგაკვეთილი ქართულად, ნულიდან — პრომპტები, ბრენდის ხმა, კონტენტ-კალენდარი.`}
       url={pageUrl} />
     {showPromoConfetti && <CampaignPromoConfetti />}
     <div className="bf-tape" aria-hidden="true"><span>{Array(16).fill(promo.tape ?? `${BF_BRAND.toUpperCase()} ✦ AI STARTER ✦ `).join("")}</span></div>
     <main>
-      <section className="bf-hero"><div className="campaign-shell bf-hero__grid">
+      <section className="bf-hero">{newYear && <><NewYearLights /><NewYearSnow /></>}<div className="campaign-shell bf-hero__grid">
         <div className="bf-hero__copy">
           <p className="bf-kicker">{BF_EXTENDED ? `${BF_BRAND} · ${promo.deadlineShort ?? ""}` : "BLACK FRIDAY · AI STARTER"}</p>
           <h1>ChatGPT-ს ისევ Google‑ივით იყენებ?</h1>
@@ -537,7 +539,7 @@ export default function AIStarter({ variant }: { variant?: StarterPriceTest } = 
 
       <section id="bf-offer" className="bf-section bf-section--offer"><div className="campaign-shell bf-offer">
         <div className="bf-offer__stack">
-          <p className="bf-kicker">{BF_EXTENDED ? `შეთავაზება · ${promo.deadlineShort ?? ""}` : "Black Friday შეთავაზება"}</p><h2>რას იღებ ₾{PROMO_PRICE}-ად</h2>
+          <p className="bf-kicker">{BF_EXTENDED ? `${newYear ? "საახალწლო შეთავაზება" : "შეთავაზება"} · ${promo.deadlineShort ?? ""}` : "Black Friday შეთავაზება"}</p><h2>რას იღებ ₾{PROMO_PRICE}-ად</h2>
           <ul>
             {[["31 ვიდეოგაკვეთილი", "სულ 6 სთ 46 წთ — მოკლედ და საქმეზე"], ["3 მოდული ნულიდან", "პრომპტინგი, შაბლონები, ბიზნესი"], ["უვადო წვდომა", "დაუბრუნდი, როცა მოგინდება"], ["წვდომა მაშინვე", "ბმულს გადახდისთანავე ელფოსტაზე მიიღებ"], ["5-დღიანი გარანტია", "თუ არ მოგეწონა, ფულს სრულად დაგიბრუნებ"]].map(([t, d]) => <li key={t}><CheckCircle2 aria-hidden="true" size={20} /><div><strong>{t}</strong><span>{d}</span></div></li>)}
           </ul>

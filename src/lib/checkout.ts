@@ -89,12 +89,19 @@ export const HALLOWEEN_THEME = {
 export const isHalloweenTheme = (now: number) => now >= HALLOWEEN_THEME.from && now < HALLOWEEN_THEME.until;
 
 // Dark promo skin for /ai-starter (black + yellow, matches the BF ad creatives): Black Friday Nov 9–27, then the
-// the same Black Friday offer until Dec 1 23:59, then the neutral "ფასდაკლება" phase until Dec 31 (wording comes from the phase's brand/deadline fields).
+// the same Black Friday offer until Dec 1 23:59, then the Dec 31 phase ("ფასდაკლება", from Dec 19 "საახალწლო ფასდაკლება") (wording comes from the phase's brand/deadline fields).
 export const BLACK_FRIDAY_THEME = {
   from: Date.parse("2026-11-09T00:00:00+04:00"),
   until: Date.parse("2027-01-01T00:00:00+04:00"),
 };
 export const isBlackFridayTheme = (now: number) => now >= BLACK_FRIDAY_THEME.from && now < BLACK_FRIDAY_THEME.until;
+
+// New Year + Christmas decoration on top of the dark promo skin (lights, snow, fir trees; same price, deadline and content).
+export const NEW_YEAR_THEME = {
+  from: Date.parse("2026-12-19T00:00:00+04:00"),
+  until: BLACK_FRIDAY_THEME.until,
+};
+export const isNewYearTheme = (now: number) => now >= NEW_YEAR_THEME.from && now < NEW_YEAR_THEME.until;
 
 // Starter promo phases, in order. When the last deadline passes, starterPromoPhase() returns undefined and the
 // page sells at the plain ₾249 list price (no timer, no discount copy).
@@ -172,8 +179,8 @@ export const STARTER_PROMO_PHASES: StarterPromoPhase[] = [
     endsAt: Date.parse("2026-12-31T23:59:59+04:00"),
     endLabel: "31 დეკემბრის ჩათვლით",
     endDay: "სრულდება 31 დეკემბერს",
-    brand: "ფასდაკლება",
-    tape: "ფასდაკლება ✦ AI STARTER ✦ ",
+    brand: "საახალწლო ფასდაკლება",
+    tape: "საახალწლო ფასდაკლება ✦ AI STARTER ✦ გილოცავ ახალ წელს და შობას ✦ ",
     deadlineShort: "31 დეკემბრამდე",
     deadlineMidnight: "31 დეკემბრის შუაღამემდე",
     deadlineMidnightAt: "31 დეკემბრის შუაღამეს",
