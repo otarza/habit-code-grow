@@ -194,6 +194,13 @@ async function prerender() {
 
                 await page.setViewport({ width: 1280, height: 800 });
 
+                // React Helmet writes <title>/<meta> inside requestAnimationFrame, which Chrome pauses in background tabs.
+                // Only one of the parallel tabs is in front, so run those callbacks on a timer instead.
+                await page.evaluateOnNewDocument(() => {
+                    window.requestAnimationFrame = (cb) => window.setTimeout(() => cb(performance.now()), 16);
+                    window.cancelAnimationFrame = (id) => window.clearTimeout(id);
+                });
+
                 const url = `http://localhost:${PORT}${route}`;
                 try {
                     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 });
