@@ -5,8 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import FullStackAI from "./pages/FullStackAI";
-import AIStarter from "./pages/AIStarter";
-import { STARTER_PRICE_TESTS } from "@/lib/checkout";
+import AIStarter10 from "./pages/AIStarter10";
+import { STARTER_10, STARTER_PRICE_TESTS } from "@/lib/checkout";
 import ClaudeCodeWorkshop from "./pages/ClaudeCodeWorkshop";
 import PythonSQL from "./pages/PythonSQL";
 import CoursePage from "./pages/CoursePage";
@@ -25,11 +25,12 @@ import TeacherMasterclassConfirmed from "./pages/TeacherMasterclassConfirmed";
 
 const queryClient = new QueryClient();
 
-// Dec 2 2026: /ai (AI Pro page) is retired for now — all its traffic goes to the ₾39 AI Starter page.
-// Query string and hash are kept so UTMs / fbclid / ref survive the redirect.
-const RedirectToStarter39 = () => {
+// Dec 27 2026: one price everywhere — the New Year + Christmas ₾10 page. /ai, /ai-bootcamp and every older AI Starter page
+// lead to it (pages/AIStarter.tsx is kept, unrouted, for when the ₾10 offer ends).
+// Query string and hash are kept so UTMs / fbclid / ref / #preview survive the redirect.
+const RedirectToStarter10 = () => {
   const location = useLocation();
-  return <Navigate to={`/ai-starter-39${location.search}${location.hash}`} replace />;
+  return <Navigate to={`${STARTER_10.path}${location.search}${location.hash}`} replace />;
 };
 
 const App = () => (
@@ -41,10 +42,10 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/fullstack-ai" element={<FullStackAI />} />
-          <Route path="/ai" element={<RedirectToStarter39 />} />
-          <Route path="/ai-starter" element={<AIStarter />} />
-          {/* Fixed-price test routes (Nov 2026): same page, own Flitt button per price */}
-          {Object.values(STARTER_PRICE_TESTS).map(v => <Route key={v.path} path={v.path} element={<AIStarter variant={v} />} />)}
+          <Route path="/ai" element={<RedirectToStarter10 />} />
+          <Route path="/ai-starter" element={<RedirectToStarter10 />} />
+          <Route path={STARTER_10.path} element={<AIStarter10 />} />
+          {Object.values(STARTER_PRICE_TESTS).map(v => <Route key={v.path} path={v.path} element={<RedirectToStarter10 />} />)}
           <Route path="/claude-code-workshop" element={<ClaudeCodeWorkshop />} />
           <Route path="/python-sql" element={<PythonSQL />} />
           {/* Legal pages (Flitt compliance) */}
@@ -52,7 +53,7 @@ const App = () => (
           <Route path="/privacy" element={<Privacy />} />
           {/* Independence Day campaign */}
           <Route path="/ai/free-lesson" element={<AIFreeLesson />} />
-          <Route path="/ai-bootcamp" element={<RedirectToStarter39 />} />
+          <Route path="/ai-bootcamp" element={<RedirectToStarter10 />} />
           {/* Public, ungated free-lesson retargeting funnel page */}
           <Route path="/ai-bootcamp/free-lesson" element={<AIBootcampFreeLesson />} />
           <Route path="/thank-you" element={<ThankYou />} />

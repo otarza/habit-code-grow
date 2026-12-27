@@ -3,8 +3,10 @@ import { buildFlittOptions, loadFlitt } from "@/lib/flitt";
 
 // Mounts Flitt's embedded checkout directly in the page (no modal).
 // Remounts whenever the button (price) or email changes.
-export function InlineFlittCheckout({ buttonId, email, onReady }: {
-  buttonId: string;
+export function InlineFlittCheckout({ buttonId = "", token, email, onReady }: {
+  buttonId?: string;
+  // Server-created order; replaces buttonId.
+  token?: string;
   email: string;
   onReady?: () => void;
 }) {
@@ -24,7 +26,7 @@ export function InlineFlittCheckout({ buttonId, email, onReady }: {
       .then((checkout) => {
         if (cancelled || !node) return;
         node.innerHTML = `<div id="${targetId}"></div>`;
-        checkout(`#${targetId}`, buildFlittOptions(buttonId, email));
+        checkout(`#${targetId}`, buildFlittOptions(buttonId, email, token));
         setStatus("ready");
         onReadyRef.current?.();
       })
@@ -38,7 +40,7 @@ export function InlineFlittCheckout({ buttonId, email, onReady }: {
       cancelled = true;
       if (node) node.innerHTML = "";
     };
-  }, [buttonId, email, targetId]);
+  }, [buttonId, token, email, targetId]);
 
   return (
     <div className="campaign-inline-checkout__flitt">

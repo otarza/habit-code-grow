@@ -70,7 +70,24 @@ export function loadFlitt(): Promise<FlittCheckout> {
   return flittLoading;
 }
 
-export function buildFlittOptions(buttonId: string, email: string) {
+export function buildFlittOptions(buttonId: string, email: string, token?: string) {
+  // An order already created on the server (price and email fixed there). A portal button carries its own design template
+  // (card + wallets on one screen); a token order has to ask for it, and Flitt rejects unknown option names here.
+  if (token) return {
+    params: { token, lang: "ka" },
+    options: {
+      theme: { type: "dark", preset: "reset", layout: "plain" },
+      endpoint: {
+        button: "/latest/checkout-v2/button/index.html",
+        gateway: "/latest/checkout-v2/index.html",
+      },
+      api_domain: "pay.flitt.com",
+      card_icons: ["mastercard", "visa"],
+      methods: ["card"], methods_disabled: ["most_popular", "banks", "loans", "local_methods"], show_menu_first: false,
+      full_screen: false, show_email: false, show_title: false, show_link: false, show_order_desc: false, show_amount: false, show_lang: false,
+    },
+    css_variable: { main: "#c42b1c", card_bg: "#1b3a2e", card_shadow: "#0a1c15" },
+  };
   return {
     params: {
       button: buttonId,

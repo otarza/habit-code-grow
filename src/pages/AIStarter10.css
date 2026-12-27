@@ -1,0 +1,145 @@
+/* New Year + Christmas offer page: spruce, frost and one warm light. The tree (LessonTree) is the only decoration. */
+.campaign-page.xm {
+  --spruce: #10291f; --spruce-deep: #0a1c15; --frost: #e8eeea; --ink: #14231c; --ink-soft: #46574e;
+  --light: #f3c87a; --berry: #c42b1c; --berry-dark: #a52115; --line: #c9d4cd;
+  background: var(--frost); color: var(--ink); overflow-x: clip;
+  --cp-border: #274236; --cp-text-muted: #9db3a7; --cp-text-secondary: #dfe9e3; --cp-border-strong: #4a6357;
+}
+.campaign-page.xm :is(h1, h2, h3) { color: inherit; }
+.campaign-page.xm h1 { font-size: clamp(38px, 5.6vw, 76px); line-height: 1.08; letter-spacing: -.02em; font-weight: 800; margin: 0; text-wrap: balance; }
+.campaign-page.xm h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.18; letter-spacing: -.015em; font-weight: 700; margin: 0; text-wrap: balance; }
+.campaign-page.xm h3 { font-size: clamp(20px, 1.9vw, 25px); line-height: 1.3; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+:where(.xm) p { line-height: 1.6; }
+.xm-shell { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.xm-small { font-size: 14px; color: var(--ink-soft); }
+.xm-section { padding: clamp(64px, 9vw, 120px) 0; }
+.xm-section--white { background: #fff; }
+.xm-center { margin-top: 48px; }
+
+.xm-cta { appearance: none; border: 0; border-radius: 6px; background: var(--berry); color: #fff; font: 700 18px/1.2 "FiraGO", sans-serif; padding: 19px 28px; cursor: pointer; transition: background .18s ease-out; }
+.xm-cta:hover { background: var(--berry-dark); }
+.xm-cta:disabled { opacity: .7; cursor: wait; }
+.xm :focus-visible { outline: 3px solid var(--light); outline-offset: 3px; }
+.xm-section :focus-visible { outline-color: var(--spruce); }
+.xm-price { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.xm .xm-price strong { font-size: 62px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.xm-price s { font-size: 24px; opacity: .6; text-decoration-thickness: 2px; }
+
+.xm-hero, .xm-offer { background: var(--spruce); color: #f1f6f3; }
+.xm-hero { background: radial-gradient(60% 80% at 76% 55%, #1b4133 0%, transparent 70%), var(--spruce); overflow: hidden; }
+.xm-hero__grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 32px; min-height: min(780px, 92vh); padding: 48px 0; }
+.xm-offerline { color: var(--light); font-weight: 600; font-size: 17px; }
+.campaign-page.xm .xm-hero h1 { margin: 20px 0 24px; }
+.xm-lead { font-size: clamp(18px, 1.6vw, 21px); max-width: 33em; color: #d3e0d9; }
+.xm-buyline { display: flex; align-items: center; gap: 32px; margin: 36px 0 20px; flex-wrap: wrap; }
+.xm-hero .xm-small, .xm-offer .xm-small { color: #a9beb3; }
+.xm-hero__tree { margin: 0; text-align: center; }
+.xm-hero__tree .xm-tree { width: 100%; max-height: 640px; }
+.xm-hero__tree figcaption { margin-top: 8px; font-size: 15px; color: #d3e0d9; }
+
+.xm-tree { display: block; overflow: visible; }
+.xm-tree line { stroke: currentColor; stroke-opacity: .16; stroke-width: 1.2; }
+.xm-tree line.is-lit { stroke: var(--light); stroke-opacity: .42; }
+.xm-tree__trunk { stroke: currentColor; stroke-opacity: .4; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.xm-tree__star { fill: currentColor; fill-opacity: .25; }
+.xm-light__glow { fill: transparent; }
+.xm-light__core { fill: currentColor; fill-opacity: .28; }
+.xm-light.is-lit .xm-light__core { fill: var(--light); fill-opacity: 1; }
+.xm-light.is-lit .xm-light__glow { fill: var(--light); fill-opacity: .16; }
+.xm-tree--full .xm-tree__star { fill: #fff2d4; fill-opacity: 1; filter: drop-shadow(0 0 14px rgba(243, 200, 122, .8)); }
+.xm-light:hover .xm-light__glow { fill-opacity: .5; }
+@media (prefers-reduced-motion: no-preference) {
+  .xm-tree--full .xm-light, .xm-tree--full line { animation: xm-on .5s ease-out backwards; }
+  .xm-tree--full .xm-tree__star { animation: xm-on .9s ease-out 1.8s backwards; }
+  @keyframes xm-on { from { opacity: .12; } }
+}
+
+.xm-demo { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+.xm-demo > div > p { margin-top: 20px; font-size: 18px; color: var(--ink-soft); }
+.xm-prompts { display: grid; gap: 16px; }
+.xm-prompt { background: #fff; border-radius: 10px; padding: 28px; }
+.xm-prompt--weak { background: transparent; border: 1px solid #b4c3ba; color: var(--ink-soft); }
+.xm-prompt--weak p { margin-top: 12px; font-size: 18px; }
+.xm-prompt dl { margin: 18px 0 0; }
+.xm-prompt dl > div { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); }
+.xm-prompt dt { font-weight: 700; color: var(--berry); }
+.xm-prompt dd { margin: 0; line-height: 1.55; }
+
+.xm-intro { max-width: 720px; margin-bottom: 40px; }
+.campaign-page.xm .xm-intro p { margin-top: 18px; font-size: 18px; color: var(--ink-soft); }
+.xm-module { display: grid; grid-template-columns: 120px minmax(0, .8fr) minmax(0, 1.2fr); gap: 36px; padding: 44px 0; border-top: 1px solid var(--line); align-items: start; }
+.xm-module__tree { width: 120px; color: var(--spruce); }
+.xm-module__tree .xm-light.is-lit .xm-light__core { fill: var(--berry); r: 9px; }
+.xm-module__tree .xm-light.is-lit .xm-light__glow { fill: none; }
+.xm-module__tree .xm-light__core { r: 7px; }
+.xm-module__tree line.is-lit { stroke: var(--berry); }
+.campaign-page.xm .xm-module__copy p { margin-top: 14px; color: var(--ink-soft); }
+.xm-lessons { list-style: none; margin: 0; padding: 0; }
+.xm-lessons li { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e6ece8; line-height: 1.45; }
+.xm-lessons li:first-child { padding-top: 0; }
+.xm-lessons__n, .xm-lessons time { color: #64766c; font-variant-numeric: tabular-nums; font-size: 15px; }
+.xm-lessons button { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; font-weight: 600; }
+.xm-lessons em { display: inline-block; font-style: normal; color: var(--berry); margin-left: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.xm-player { grid-column: 1 / -1; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; margin: 6px 0; }
+.xm-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.xm-author { display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
+.xm-author img { width: 100%; height: auto; aspect-ratio: 1 / .84; object-fit: cover; object-position: top; border-radius: 10px; background: var(--spruce); }
+.campaign-page.xm .xm-author p { margin-top: 16px; font-size: 18px; max-width: 34em; color: var(--ink-soft); }
+.xm-reviews { columns: 2; column-gap: 48px; margin-top: 72px; }
+.xm-reviews figure { break-inside: avoid; margin: 0; padding: 22px 0; border-top: 1px solid #b4c3ba; }
+.xm-reviews blockquote { margin: 0; line-height: 1.6; }
+.xm-reviews figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-soft); }
+
+.xm-offer { padding: clamp(64px, 9vw, 112px) 0; scroll-margin-top: 0; }
+.xm-offer__grid { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.campaign-page.xm .xm-offer h2 { font-size: clamp(34px, 4.6vw, 60px); margin-top: 14px; }
+.xm-offer ul { list-style: none; padding: 0; margin: 28px 0 0; }
+.xm-offer li { padding: 14px 0; border-top: 1px solid #2b4a3c; font-size: 18px; line-height: 1.5; }
+.xm-pay { background: var(--spruce-deep); border: 1px solid #2b4a3c; border-radius: 12px; padding: 30px; scroll-margin-top: 24px; }
+.xm-pay form { margin-top: 24px; display: grid; gap: 10px; }
+.xm-pay label { font-weight: 600; }
+.xm-pay input { width: 100%; border: 1px solid #6d8a7b; border-radius: 6px; background: #fff; color: var(--ink); font: 400 18px/1.2 "FiraGO", sans-serif; padding: 17px 16px; }
+.xm-pay input[aria-invalid="true"] { border-color: #ff8f80; }
+.xm-pay .xm-cta { width: 100%; margin-top: 8px; }
+.xm .xm-error { color: #ffb3a8; font-size: 15px; }
+.campaign-page.xm .xm-pay__email { margin: 18px 0; font-size: 15px; color: #d3e0d9; overflow-wrap: anywhere; }
+.xm-pay__email button { appearance: none; background: none; border: 0; padding: 4px; color: var(--light); text-decoration: underline; cursor: pointer; font: inherit; }
+
+.xm-faq { display: grid; grid-template-columns: .6fr 1.4fr; gap: 40px; }
+.xm-faq details { border-top: 1px solid var(--line); padding: 20px 0; }
+.xm-faq summary { cursor: pointer; font-weight: 600; font-size: 18px; line-height: 1.4; }
+.xm-faq details p { margin-top: 12px; color: var(--ink-soft); max-width: 40em; }
+.xm > footer { background: var(--spruce-deep); }
+.xm-sticky { display: none; }
+
+@media (min-width: 861px) { .xm-module__tree, .xm-module__copy { position: sticky; top: 32px; } }
+
+@media (max-width: 860px) {
+  .xm-hero__grid, .xm-demo, .xm-offer__grid, .xm-faq { grid-template-columns: minmax(0, 1fr); }
+  .xm-hero__grid { min-height: 0; padding: 20px 0 44px; gap: 8px; }
+  .xm-hero__tree { order: -1; }
+  .xm-hero__tree .xm-tree { height: 236px; }
+  .xm-hero__tree figcaption { margin-top: 2px; font-size: 13px; }
+  .campaign-page.xm .xm-hero h1 { margin: 12px 0 16px; }
+  .xm-lead { font-size: 17px; }
+  .xm-buyline { margin: 22px 0 14px; gap: 20px; flex-wrap: nowrap; }
+  .xm-buyline .xm-cta { flex: 1; padding-inline: 14px; }
+  .xm .xm-price strong { font-size: 52px; }
+  .xm-price s { font-size: 20px; }
+  .xm-module { grid-template-columns: 76px 1fr; gap: 20px; }
+  .xm-module__tree { width: 76px; }
+  .xm-lessons { grid-column: 1 / -1; }
+  .xm-prompt { padding: 22px 20px; }
+  .xm-prompt dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .xm-author { grid-template-columns: 1fr; }
+  .xm-author img { max-width: 220px; }
+  .xm-reviews { columns: 1; margin-top: 48px; }
+  .xm-pay { padding: 22px 18px; }
+  .xm-sticky { position: fixed; inset: auto 0 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: var(--spruce-deep); color: #f1f6f3; transition: transform .25s ease-out; }
+  .xm-sticky.is-hidden { transform: translateY(110%); visibility: hidden; }
+  .xm-sticky .xm-price strong { font-size: 34px; }
+  .xm-sticky .xm-cta { padding: 15px 34px; }
+  .xm > footer { padding-bottom: 96px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .xm * { transition: none !important; } }

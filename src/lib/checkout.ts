@@ -206,6 +206,13 @@ export const STARTER_PRICE_TESTS: Record<"99" | "59" | "39", StarterPriceTest> =
     buttonId: (import.meta.env.VITE_AI_STARTER_39_FLITT_BUTTON_ID as string | undefined) ?? "70bb97f13822dcd123dedde8380c89683b083f5f" },
 };
 
+// New Year + Christmas offer (Dec 2026): AI Starter at ₾10, no deadline. No Flitt portal button — workers/starter-checkout
+// creates each order (price set there, product id btcp-ai-3m-10) and returns the token for the embedded checkout.
+export const STARTER_10 = {
+  path: "/ai-starter-10", value: 10, previousValue: 39,
+  orderUrl: (import.meta.env.VITE_STARTER_10_ORDER_URL as string | undefined) ?? "https://pay.bitcamp.ge/starter-10",
+};
+
 export type PromoCode = {
   product: CheckoutProduct;
   buttonId: string;

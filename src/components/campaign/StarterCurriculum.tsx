@@ -11,8 +11,8 @@ const PREVIEW_BUNNY_IDS: Record<string, string> = {
   "framework-step1": "cfa913a9-38dc-47b1-80f5-3d394c8f79a6",
 };
 // Free sample lessons that can be watched right on the landing page.
-const PREVIEW_LESSONS = new Set(["intro", "what-is-prompting", "framework-step1"]);
-const previewSrc = (slug: string, youtubeId: string) => PREVIEW_BUNNY_IDS[slug]
+export const PREVIEW_LESSONS = new Set(["intro", "what-is-prompting", "framework-step1"]);
+export const previewSrc = (slug: string, youtubeId: string) => PREVIEW_BUNNY_IDS[slug]
   ? `https://player.mediadelivery.net/embed/${BUNNY_LIBRARY}/${PREVIEW_BUNNY_IDS[slug]}?autoplay=true&loop=false&muted=false&preload=true&responsive=true`
   : `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1`;
 

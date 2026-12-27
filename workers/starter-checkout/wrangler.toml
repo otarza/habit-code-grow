@@ -1,0 +1,20 @@
+# Creates ₾10 AI Starter orders for bitcamp.ge/ai-starter-10. Secret (set once): npx wrangler secret put FLITT_SECRET
+name = "starter-checkout"
+main = "src/index.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[vars]
+MERCHANT_ID = "4056248"
+WEBHOOK_URL = "https://us-central1-bitcamp-flitt.cloudfunctions.net/flitt-webhook"
+REDIRECT_URL = "https://us-central1-bitcamp-flitt.cloudfunctions.net/flitt-redirect"
+
+[[routes]]
+pattern = "pay.bitcamp.ge"
+custom_domain = true
+
+# At most 10 new orders a minute from one address.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1010"
+simple = { limit = 10, period = 60 }
