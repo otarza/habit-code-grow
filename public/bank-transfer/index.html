@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Starter: ₾10 საბანკო გადარიცხვით | BitCamp</title>
+<meta name="description" content="გადარიცხე ₾10, გამოგვიგზავნე ქვითარი და კურსის ბმული ელფოსტაზე მოგივა.">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/firago@5.2.5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/firago@5.2.5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/firago@5.2.5/700.css">
+<style>
+:root { --spruce: #10291f; --frost: #e8eeea; --ink: #14231c; --soft: #46574e; --light: #f3c87a; --berry: #c42b1c; --line: #c9d4cd; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--frost); color: var(--ink); font: 400 17px/1.6 "FiraGO", system-ui, -apple-system, sans-serif; }
+header { background: var(--spruce); color: #f1f6f3; padding: 32px 0 88px; }
+.shell { width: min(560px, 100% - 40px); margin-inline: auto; }
+header a { color: #d3e0d9; font-weight: 700; text-decoration: none; }
+h1 { font-size: clamp(30px, 8vw, 42px); line-height: 1.15; letter-spacing: -.02em; margin: 28px 0 12px; text-wrap: balance; }
+header p { color: #d3e0d9; }
+main { margin-top: -56px; padding-bottom: 56px; }
+.card { background: #fff; border-radius: 10px; padding: 24px; }
+.banks { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-bottom: 20px; }
+button { font: inherit; cursor: pointer; }
+.banks button { min-height: 52px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-weight: 600; line-height: 1.25; }
+.banks button[aria-pressed=true] { background: var(--spruce); border-color: var(--spruce); color: #fff; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.row span { grid-column: 1; font-size: 14px; color: var(--soft); }
+.row strong { grid-column: 1; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.copy { grid-column: 2; grid-row: 1 / 3; min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--frost); color: var(--ink); font-weight: 600; font-size: 15px; }
+.copy.main { background: var(--berry); color: #fff; }
+h2 { font-size: 22px; line-height: 1.3; margin: 36px 0 12px; }
+ol { padding-left: 24px; } li { padding: 5px 0 5px 4px; }
+.cta { display: block; margin-top: 20px; padding: 17px 20px; border-radius: 6px; background: var(--spruce); color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
+.note { margin-top: 28px; font-size: 15px; color: var(--soft); } .note a { color: var(--berry); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--light); outline-offset: 3px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><div class="shell">
+  <a href="/ai-starter-10/">BitCamp</a>
+  <h1>გადაიხადე საბანკო გადარიცხვით</h1>
+  <p>AI Starter, სრული კურსი: 31 ვიდეოგაკვეთილი ქართულად, უვადო წვდომა.</p>
+</div></header>
+<main class="shell">
+  <section class="card" id="details" hidden>
+    <div class="banks" id="banks" role="group" aria-label="აირჩიე ბანკი"></div>
+    <div class="row"><span>ანგარიშის ნომერი</span><strong id="iban"></strong><button class="copy main" type="button" data-copy="iban">კოპირება</button></div>
+    <div class="row" id="recipientRow"><span>მიმღები</span><strong id="recipient"></strong><button class="copy" type="button" data-copy="recipient">კოპირება</button></div>
+    <div class="row"><span>თანხა</span><strong>10 ლარი</strong></div>
+  </section>
+  <section class="card" id="empty" hidden>
+    <p><strong>ანგარიშის ნომერი დროებით მიუწვდომელია.</strong> მოგვწერე Messenger-ში და დაგეხმარებით.</p>
+  </section>
+  <h2>როგორ მიიღებ კურსს</h2>
+  <ol>
+    <li>გადარიცხე 10 ლარი.</li>
+    <li>Messenger-ში გამოგვიგზავნე ქვითარი და შენი ელფოსტა.</li>
+    <li>ქვითარს შევამოწმებთ და კურსის ბმული ამ ელფოსტაზე მოგივა.</li>
+  </ol>
+  <a class="cta" href="https://m.me/bitcamp.ge">ქვითრის გაგზავნა Messenger-ში</a>
+  <p class="note">ბარათით უფრო სწრაფია: ბმული რამდენიმე წუთში მოგივა. <a href="/ai-starter-10/">ბარათით გადახდა</a><br>კითხვა გაქვს? მოგვწერე: <a href="mailto:hello@bitcamp.ge">hello@bitcamp.ge</a></p>
+</main>
+<script src="accounts.js"></script>
+<script>
+(() => {
+  const A = window.BANK_ACCOUNTS || {}, $ = (id) => document.getElementById(id);
+  const clean = (v) => String(v || "").replace(/\s/g, "").toUpperCase();
+  // Georgian IBAN: GE + 2 check digits + bank code + 16 digits; the check digits catch typos.
+  const valid = (v, code) => {
+    if (!new RegExp("^GE\\d{2}" + code + "\\d{16}$").test(v)) return false;
+    let r = 0;
+    for (const ch of (v.slice(4) + v.slice(0, 4)).replace(/[A-Z]/g, (c) => c.charCodeAt(0) - 55)) r = (r * 10 + Number(ch)) % 97;
+    return r === 1;
+  };
+  const banks = [["tbc", "თიბისი", "TB"], ["bog", "საქართველოს ბანკი", "BG"]].map(([id, name, code]) => ({ id, name, iban: clean(A[id]), ok: valid(clean(A[id]), code) }));
+  banks.filter((b) => !b.ok && b.iban).forEach((b) => console.warn("[bank-transfer] " + b.id + ": the number has a typo, so it is hidden"));
+  const shown = banks.filter((b) => b.ok);
+  $(shown.length ? "details" : "empty").hidden = false;
+  if (!shown.length) return;
+  const text = { iban: "", recipient: String(A.recipient || "").trim() };
+  $("recipient").textContent = text.recipient;
+  $("recipientRow").hidden = !text.recipient;
+  const pick = (b) => {
+    text.iban = b.iban;
+    $("iban").textContent = b.iban.replace(/(.{4})(?=.)/g, "$1 ");
+    document.querySelectorAll("#banks button").forEach((e) => e.setAttribute("aria-pressed", String(e.dataset.bank === b.id)));
+  };
+  for (const b of shown) {
+    const e = document.createElement("button");
+    e.type = "button"; e.dataset.bank = b.id; e.textContent = b.name; e.onclick = () => pick(b);
+    $("banks").append(e);
+  }
+  pick(shown.find((b) => b.id === new URLSearchParams(location.search).get("bank")) || shown[0]);
+  document.querySelectorAll("[data-copy]").forEach((e) => e.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(text[e.dataset.copy]); e.textContent = "დაკოპირდა"; }
+    catch { getSelection().selectAllChildren($(e.dataset.copy)); e.textContent = "მონიშნულია"; }
+    setTimeout(() => { e.textContent = "კოპირება"; }, 2000);
+  }));
+})();
+</script>
+</body>
+</html>
