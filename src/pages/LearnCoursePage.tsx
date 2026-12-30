@@ -397,11 +397,10 @@ export default function LearnCoursePage() {
             >
               <Clock3 className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-300" aria-hidden="true" />
               <div className="min-w-0">
-                <p className="font-semibold text-amber-100">მოდული 4 იტვირთება</p>
+                <p className="font-semibold text-amber-100">მოდული 4 მზადდება</p>
                 <p className="mt-1 text-sm leading-6 text-foreground/80">
-                  მოდული 4-ის გაკვეთილებს ვამატებთ და ვებსაიტს ვაახლებთ. განახლების დასრულებას
-                  დაახლოებით 24 საათში ველით. მანამდე არსებული გაკვეთილები ჩვეულებრივ
-                  ხელმისაწვდომია. მადლობა მოთმინებისთვის!
+                  დაგვიანებისთვის ბოდიშს გიხდით. როგორც კი დაემატება, ელფოსტაზე შეგატყობინებთ.
+                  მანამდე არსებული გაკვეთილები ჩვეულებრივ ხელმისაწვდომია.
                 </p>
               </div>
             </aside>
