@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import Index from "./pages/Index";
 import FullStackAI from "./pages/FullStackAI";
 import AIStarter10 from "./pages/AIStarter10";
+import AIForEveryone from "./pages/AIForEveryone";
 import { STARTER_10, STARTER_PRICE_TESTS } from "@/lib/checkout";
 import ClaudeCodeWorkshop from "./pages/ClaudeCodeWorkshop";
 import PythonSQL from "./pages/PythonSQL";
@@ -45,6 +46,7 @@ const App = () => (
           <Route path="/ai" element={<RedirectToStarter10 />} />
           <Route path="/ai-starter" element={<RedirectToStarter10 />} />
           <Route path={STARTER_10.path} element={<AIStarter10 />} />
+          <Route path="/ai-for-everyone" element={<AIForEveryone />} />
           {Object.values(STARTER_PRICE_TESTS).map(v => <Route key={v.path} path={v.path} element={<RedirectToStarter10 />} />)}
           <Route path="/claude-code-workshop" element={<ClaudeCodeWorkshop />} />
           <Route path="/python-sql" element={<PythonSQL />} />

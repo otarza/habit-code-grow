@@ -1,0 +1,40 @@
+.xm-comments { background: #fff; }
+.xm-comments__list { columns: 3; column-gap: 20px; }
+.xm-comments figure { break-inside: avoid; margin: 0 0 20px; padding: 24px; background: var(--frost); border-radius: 18px 18px 18px 4px; }
+.xm-comments blockquote { margin: 0; font-size: 17px; line-height: 1.6; }
+.xm-comments figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; font-weight: 600; }
+.xm-comments figcaption span { display: block; font-weight: 400; color: var(--ink-soft); }
+
+/* Evergreen "AI for everyone" skin: night blue, paper, one warm light. */
+.campaign-page.xm--all {
+  --spruce: #141b38; --spruce-deep: #0e1430; --frost: #edf2fc; --ink: #1b2140; --ink-soft: #4d5577;
+  --light: #ffcf5c; --berry: #2447d8; --berry-dark: #1a37b3; --line: #cdd6ea;
+  --cp-border: #2c3763; --cp-text-muted: #a5aecb; --cp-text-secondary: #e3e8f6; --cp-border-strong: #4b578a;
+}
+.xm--all .xm-hero { background: radial-gradient(60% 80% at 76% 50%, #26315f 0%, transparent 70%), var(--spruce); }
+.xm--all :is(.xm-hero, .xm-offer, .xm-sticky) .xm-cta { background: var(--light); color: #1b2140; }
+.xm--all :is(.xm-hero, .xm-offer, .xm-sticky) .xm-cta:hover { background: #ffdd8a; }
+.xm--all .xm-cta { border-radius: 40px; }
+.xm--all .xm-lead, .xm--all .xm-hero__tree figcaption, .campaign-page.xm--all .xm-pay__email { color: #d5dcf0; }
+.xm--all .xm-hero .xm-small, .xm--all .xm-offer .xm-small { color: #aeb7d3; }
+.xm--all :is(.xm-offer li, .xm-pay) { border-color: #2c3763; }
+.xm--all .xm-pay input { border-color: #6b77a5; }
+.xm--all .xm-prompt--weak { border-color: #b3bfdc; }
+.xm--all .xm-lessons li { border-color: #e2e8f5; }
+.xm--all :is(.xm-lessons__n, .xm-lessons time) { color: #5f688a; }
+.xm-module__n { font-size: 92px; line-height: .8; font-weight: 800; color: var(--berry); }
+.xm-map { width: 100%; height: auto; display: block; overflow: visible; }
+.xm-map circle { fill: #ffdd8a; }
+.xm-map circle.is-soft { fill: #eab54e; }
+@media (prefers-reduced-motion: no-preference) {
+  .xm-map circle { animation: xm-map-on .5s ease-out backwards; }
+  @keyframes xm-map-on { from { fill: #3d4974; } }
+}
+
+@media (min-width: 861px) and (max-width: 1100px) { .xm-comments__list { columns: 2; } }
+@media (min-width: 861px) { .xm-module__n { position: sticky; top: 32px; } }
+@media (max-width: 860px) {
+  .xm-comments__list { columns: 1; }
+  .xm-module__n { font-size: 64px; }
+  .xm--all .xm-hero__tree { padding: 12px 24px 0; }
+}
